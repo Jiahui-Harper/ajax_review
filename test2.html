@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX GET 请求</title>
+    <style>
+        #result{
+            width: 200px;
+            height: 100px;
+            border:solid 1px #90b;
+        }
+    </style>
+</head>
+<body>
+    <button>点击发送请求</button>
+    <div id="result"></div>
+    <script>
+        //获取button元素
+        const btn = document.getElementsByTagName('button')[0];
+        const result = document.getElementById("result");
+        //绑定点击事件
+        btn.onclick = function(){
+            //1.创建对象
+            const xhr = new XMLHttpRequest();
+            //2.初始化 设置请求方法和url
+            xhr.open('GET','http://127.0.0.1:8000/server2?userName=zs&age=18');
+            //3.发送
+            xhr.send();
+            //4.事件绑定，处理服务器返回的结果
+            //on when 当...时候
+            //readystate 是xhr对象中的属性，表示状态0 1 2 3 4
+            /*
+            readyState属性是XMLHttpRequest对象的一个重要属性，用于标识当前请求的状态。这个属性有5个可能的值，它们分别代表请求的不同阶段：
+                ‌0 - 未初始化‌：表示对象尚未调用send()方法。
+                ‌1 - 载入‌：已调用send()方法，正在发送请求。
+                ‌2 - 载入完成‌：send()方法执行完成，已经接收到全部响应内容。
+                ‌3 - 交互‌：正在解析响应内容。
+                ‌4 - 完成‌：响应内容解析完成，可以在客户端调用了。
+                这五个状态值提供了对HTTP请求从发送到接收响应整个过程的详细跟踪，使得开发者能够更好地控制和管理异步请求。
+            */
+           //change 改变
+           xhr.onreadystatechange = function(){
+                //判断(服务端返回了所有的结果)
+                if(xhr.readyState === 4){
+                    //判断响应状态码 200 404 403 401 500
+                    //2XX 表示成功
+                    if(xhr.status >= 200 && xhr.status < 300){
+                        //处理结果 行 头 空行 体
+                       //1.响应头
+                       console.log(xhr.status);//状态码
+                       console.log(xhr.statusText);//状态字符串
+                       console.log(xhr.getAllResponseHeaders());//所有的响应头
+                       console.log(xhr.response);//响应体
+                       //设置result文本
+                       result.innerHTML = xhr.response;
+                    }else{
+
+                    }
+                }
+           }
+        }
+    </script>
+</body>
+</html>
